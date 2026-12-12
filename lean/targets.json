@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-063052-92FE-ReciprocalSigmaPositiveThresholdCommonMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\nFor each positive integer $r$, prove that the following two sets have a common least element:\n\n$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$\n\nIn particular, the conclusion includes nonemptiness of both sets.",
+          "title": "Common positive threshold minima for reciprocal divisor-sum totals",
+          "value": "The conjecture identifies the first occurrence of each positive floor level with the first crossing of that threshold and guarantees both exist."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，定义\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\n证明对每个正整数 $r$，下列两个集合都有元素，且它们的最小元相同。\n\n$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$",
+          "title": "约数和倒数总和的共同正阈值最小元",
+          "value": "猜想将各正整数层级的首次出现与达到对应阈值的首次出现联系起来，并保证两者都存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "Comments, the conjecture that the first threshold crossing also gives the minimum at the corresponding floor level.",
+        "path": "README.md",
+        "prior_credit": "Jaroslav Krizek posed the common-minimum conjecture. Robert Israel observed multiplicativity, the prime formula, divergence, and existence of each floor level. The fixed Trureturing result proves the common-minimum statement.",
+        "revision": "0696dbe66934f8528b340776b0bbfad1f51af1b9",
+        "sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c"
+      },
+      "state": "preparing",
+      "target_digest": "8f7e5385c9e5298ead46088c969bc98812ebc3b4d07b8bc1bf43aa9a988a03b8"
+    }
+  }
 }
