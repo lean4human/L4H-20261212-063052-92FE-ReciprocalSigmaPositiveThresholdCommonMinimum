@@ -24,6 +24,30 @@
           "value": "猜想将各正整数层级的首次出现与达到对应阈值的首次出现联系起来，并保证两者都存在。"
         }
       },
+      "review": {
+        "boundary_cases": "Threshold one and argument one are included. Zero is outside the quantified thresholds and both sets of arguments. A sum equal to the threshold satisfies the weak comparison.",
+        "correspondence": {
+          "conclusion": "One natural witness belongs to each set and is at most every member of that set. Both sets have a least element and those elements coincide.",
+          "correspondence": "The sequence offset supplies the first positive level. The two least-element predicates capture the floor equality and the weak threshold comparison, with the natural witness shared across both.",
+          "definitions": "The divisor sum is the sum of positive divisors. The outer sum takes its reciprocal at each positive divisor of the argument and sums in the rationals.",
+          "hypotheses": "The threshold ranges over positive integers. Each set admits only positive integer arguments, and both sums range over positive divisors.",
+          "reviewer": "site-review-Ng-qAf0xZ-HmtfaecfXJ0zuhR-mk-QI0vMcjT1Tjh94",
+          "scope": "The review covers the full common-minimum conjecture at all positive thresholds. The OEIS comments on exact integral values and on proposed fourth through seventh sequence values are separately posed.",
+          "source_statement": "The sequence name defines the least positive argument at each floor level and the conjecture comment identifies it with the least positive argument at which the corresponding threshold is reached or exceeded."
+        },
+        "dependencies": "The target uses Mathlib finite divisor sets, the first power divisor sum, exact rational division, the ordinary integer floor and the usual least-element predicate in a natural order.",
+        "domains": "Thresholds and arguments are positive natural numbers, divisor sums are natural sums of positive divisors, reciprocal sums are rational and the floor is an integer.",
+        "evidence": {
+          "audit_sha256": "ca36f940bd271d85c6b31d3ca4595fbc2f895d5b9f5c3cb3a44f460572d7a6f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e7e45c311aa639c79748b694394ca282d6c8652cd5cbe763bd2816dc4f32870"
+        },
+        "nonvacuity": "Membership is required by both least-element conditions and ensures that the witness is positive and both sets are inhabited at every positive threshold.",
+        "preparer": "site-publication-0696dbe66934f8528b340776b0bbfad1f51af1b9",
+        "reviewer": "site-review-Ng-qAf0xZ-HmtfaecfXJ0zuhR-mk-QI0vMcjT1Tjh94",
+        "source_sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c",
+        "target_digest": "8f7e5385c9e5298ead46088c969bc98812ebc3b4d07b8bc1bf43aa9a988a03b8"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "0696dbe66934f8528b340776b0bbfad1f51af1b9",
         "sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f7e5385c9e5298ead46088c969bc98812ebc3b4d07b8bc1bf43aa9a988a03b8"
     }
   }
