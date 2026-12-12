@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At argument one both divisor sets are singletons and the rational total is one. The auxiliary value at zero has no bearing on the two positive sets.",
+      "clause": "reciprocal-divisor-sum",
+      "conclusion": "The finite sum over natural divisors with the first power divisor sum cast before division gives the exact rational value in the manuscript.",
+      "definitions": "The inner sum adds the positive divisors of its input once. The outer sum adds its rational reciprocal at each positive divisor of the argument.",
+      "dependencies": "Mathlib supplies finite natural divisor sets, the arithmetic function that sums first powers of divisors, and exact rational division.",
+      "hypotheses": "A positive divisor includes one among its own divisors, so its divisor sum is positive and every reciprocal in the stated domain is defined.",
+      "nonvacuity": "Every positive argument has the divisor one, which contributes the rational number one and ensures the outer divisor set has a term.",
+      "quantifiers": "The same rational sum is defined at each positive argument, with each sum running over all positive divisors of its indicated input.",
+      "scope_and_credit": "The reciprocal divisor sum appears in the OEIS sequence definition. The manuscript spells out the ordinary divisor sum and its rational interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold one is covered. Threshold zero is outside the positive sequence indices. The displayed sequence terms impose no upper threshold.",
+      "clause": "all-positive-thresholds",
+      "conclusion": "The existential witness lies inside the universal threshold quantifier and is shared by the two least-element conclusions in its scope.",
+      "definitions": "The OEIS sequence index is the threshold called r in the manuscript. The natural order is the order in which positive arguments are minimized.",
+      "dependencies": "The sequence definition and offset identify the indices. Lean natural numbers and their order express the unbounded positive range.",
+      "hypotheses": "The sequence offset begins at one. Lean quantifies over natural thresholds and imposes positivity before asserting existence of the witness.",
+      "nonvacuity": "Positive thresholds exist starting at one, and the claim asks for an actual witness at every such threshold without assuming either set is inhabited.",
+      "quantifiers": "For every positive integer threshold there is a natural witness that may depend on that threshold. The thresholds have no finite upper bound.",
+      "scope_and_credit": "The all-threshold assertion corresponds to the common-minimum conjecture credited to Jaroslav Krizek in the fixed dossier and companion blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The floor condition includes a sum equal to the threshold and excludes a sum equal to the next integer. The positive argument one is allowed.",
+      "clause": "floor-level-minimum",
+      "conclusion": "The first least-element condition asserts that the witness attains the exact floor level and gives a lower bound on every argument attaining it.",
+      "definitions": "The ordinary floor of the exact rational sum is an integer, and the natural threshold is cast to an integer for comparison with that floor.",
+      "dependencies": "The expression uses the integer floor on the rational total, the integer cast of the threshold and the natural order on arguments.",
+      "hypotheses": "Membership requires a positive natural argument and equality of the ordinary floor with the selected positive threshold.",
+      "nonvacuity": "Leastness includes membership, so it supplies an actual positive argument that attains the specified floor value.",
+      "quantifiers": "For each threshold the witness belongs to the floor-level set and is less than or equal to every positive argument belonging to that set.",
+      "scope_and_credit": "The condition captures the OEIS definition of a sequence term. The question about exact integral values has its own source comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sum exactly equal to the threshold qualifies. A sum equal to or above the next integer also qualifies for the threshold set.",
+      "clause": "weak-threshold-minimum",
+      "conclusion": "The second least-element condition asserts attainment of the threshold and gives a lower bound on all positive arguments reaching or exceeding it.",
+      "definitions": "Membership compares the exact rational sum with the rational cast of the natural threshold in the ordinary rational order.",
+      "dependencies": "The rational cast and rational order encode the weak inequality, and the natural order determines the least positive argument.",
+      "hypotheses": "The argument is positive and its sum is at least the threshold. Equality of the sum with the threshold is admitted by the source inequality.",
+      "nonvacuity": "The least witness must belong to the threshold set, which ensures that this set has an actual positive member at each threshold.",
+      "quantifiers": "For each threshold the witness belongs to the threshold set and is less than or equal to every positive argument whose sum reaches it.",
+      "scope_and_credit": "The weak comparison comes from the original conjecture comment. The pinned Trureturing declaration proves leastness for this same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first threshold the sum at one equals one. Every higher positive threshold carries the same membership and leastness requirements.",
+      "clause": "shared-witness-and-nonemptiness",
+      "conclusion": "The same positive witness is least in both sets, so each set is nonempty and the two uniquely determined minima agree.",
+      "definitions": "A least element is a member that is at most every member of the set in the natural order. Both conditions refer to the same witness.",
+      "dependencies": "The conditions use the usual set least-element predicate in the natural order together with the ordinary integer floor and rational comparison.",
+      "hypotheses": "The assertion uses the exact divisor sum and the positive thresholds and arguments. Existence of either least element is part of the claim.",
+      "nonvacuity": "For each threshold both least-element conditions require membership, and the membership conditions force the natural witness to be positive.",
+      "quantifiers": "A single existential witness at each positive threshold is used by both predicates, each of which compares it with all members of its own set.",
+      "scope_and_credit": "The dossier and blueprint attribute the conjecture to Krizek. Israel explained existence of the levels. The pinned Trureturing theorem proves the common least element.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e7e45c311aa639c79748b694394ca282d6c8652cd5cbe763bd2816dc4f32870",
+  "repository": "lean4human/L4H-20261212-063052-92FE-ReciprocalSigmaPositiveThresholdCommonMinimum",
+  "reviewer_operation": "site-review-Ng-qAf0xZ-HmtfaecfXJ0zuhR-mk-QI0vMcjT1Tjh94",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence definition and the conjecture comment require that the least positive argument at each positive floor level also be the least positive argument whose reciprocal sum reaches or exceeds that level. The offset begins at one and the divisor computation uses the ordinary sum of positive divisors. The frozen target retains all positive thresholds, the exact rational sum, both predicates and a single witness whose membership proves that both sets are inhabited. The independent comments on integrality and numerical candidates are accounted for at their own source locations.",
+  "source_digest": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c",
+  "target_id": "proposition"
+}

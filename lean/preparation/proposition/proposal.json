@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$",
+      "id": "reciprocal-divisor-sum",
+      "lean_fragment": "  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $r$, prove that the following two sets have a common least element:",
+      "id": "all-positive-thresholds",
+      "lean_fragment": "  ∀ r : ℕ, 0 < r → ∃ m : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$",
+      "id": "floor-level-minimum",
+      "lean_fragment": "    IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (r : ℤ)} m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$",
+      "id": "weak-threshold-minimum",
+      "lean_fragment": "    IsLeast {k : ℕ | 0 < k ∧ (r : ℚ) ≤ g k} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $r$, prove that the following two sets have a common least element:\n\n$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$\n\nIn particular, the conclusion includes nonemptiness of both sets.",
+      "id": "shared-witness-and-nonemptiness",
+      "lean_fragment": "  ∀ r : ℕ, 0 < r → ∃ m : ℕ,\n    IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (r : ℤ)} m ∧\n    IsLeast {k : ℕ | 0 < k ∧ (r : ℚ) ≤ g k} m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0696dbe66934f8528b340776b0bbfad1f51af1b9",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the reciprocal sum in the rationals. For every positive integer threshold it asks for one positive argument that is least both among arguments at the exact floor level and among arguments that reach or exceed the threshold.",
+      "credit": "The original conjecture is attributed to Jaroslav Krizek, the author of the OEIS entry. Robert Israel explained multiplicativity, the value at primes and the existence of every floor level via divergence. The fixed Trureturing theorem proves the common-minimum conjecture.",
+      "motivation": "The sequence records the least positive argument at each positive floor level of the sum of reciprocal divisor sums. The conjecture identifies it with the first positive argument at which the sum reaches or exceeds that level.",
+      "statement": "For a positive integer $k$, define\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\nFor each positive integer $r$, prove that the following two sets have a common least element:\n\n$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$\n\nIn particular, the conclusion includes nonemptiness of both sets.",
+      "title": "Common positive threshold minima for reciprocal divisor-sum totals"
+    },
+    "zh": {
+      "contribution": "形式化目标在有理数中定义倒数和，并要求对每个正整数阈值，存在一个正整数自变量，同时是恰好落在对应下取整层级的最小自变量和达到或超过阈值的最小自变量。",
+      "credit": "原猜想归于整数数列在线百科全书该条目的作者 Jaroslav Krizek。Robert Israel 说明了乘法性、素数处的取值，以及如何由发散得到每个下取整层级都可达到。固定的 Trureturing 定理证明了共同最小元猜想。",
+      "motivation": "该数列记录约数和倒数总和在每个正整数下取整层级上的最小正整数自变量。猜想断言，这个自变量也是总和首次达到或超过对应阈值的位置。",
+      "statement": "对正整数 $k$，定义\n\n$$\\sigma(d)=\\sum_{e\\mid d}e,\\qquad g(k)=\\sum_{d\\mid k}\\frac{1}{\\sigma(d)}.$$\n\n证明对每个正整数 $r$，下列两个集合都有元素，且它们的最小元相同。\n\n$$A_r=\\{k\\in\\mathbb{Z}_{>0}\\mid \\lfloor g(k)\\rfloor=r\\},\\qquad B_r=\\{k\\in\\mathbb{Z}_{>0}\\mid g(k)\\ge r\\}.$$",
+      "title": "约数和倒数总和的共同正阈值最小元"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-063052-92FE-ReciprocalSigmaPositiveThresholdCommonMinimum",
+  "review_scope": {
+    "boundary_cases": "Threshold one and argument one are included. Zero is outside the quantified thresholds and both sets of arguments. A sum equal to the threshold satisfies the weak comparison.",
+    "correspondence": {
+      "conclusion": "One natural witness belongs to each set and is at most every member of that set. Both sets have a least element and those elements coincide.",
+      "correspondence": "The sequence offset supplies the first positive level. The two least-element predicates capture the floor equality and the weak threshold comparison, with the natural witness shared across both.",
+      "definitions": "The divisor sum is the sum of positive divisors. The outer sum takes its reciprocal at each positive divisor of the argument and sums in the rationals.",
+      "hypotheses": "The threshold ranges over positive integers. Each set admits only positive integer arguments, and both sums range over positive divisors.",
+      "reviewer": "site-review-Ng-qAf0xZ-HmtfaecfXJ0zuhR-mk-QI0vMcjT1Tjh94",
+      "scope": "The review covers the full common-minimum conjecture at all positive thresholds. The OEIS comments on exact integral values and on proposed fourth through seventh sequence values are separately posed.",
+      "source_statement": "The sequence name defines the least positive argument at each floor level and the conjecture comment identifies it with the least positive argument at which the corresponding threshold is reached or exceeded."
+    },
+    "dependencies": "The target uses Mathlib finite divisor sets, the first power divisor sum, exact rational division, the ordinary integer floor and the usual least-element predicate in a natural order.",
+    "domains": "Thresholds and arguments are positive natural numbers, divisor sums are natural sums of positive divisors, reciprocal sums are rational and the floor is an integer.",
+    "nonvacuity": "Membership is required by both least-element conditions and ensures that the witness is positive and both sets are inhabited at every positive threshold.",
+    "preparer": "site-publication-0696dbe66934f8528b340776b0bbfad1f51af1b9",
+    "reviewer": "site-review-Ng-qAf0xZ-HmtfaecfXJ0zuhR-mk-QI0vMcjT1Tjh94",
+    "source_sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c",
+    "target_digest": "8f7e5385c9e5298ead46088c969bc98812ebc3b4d07b8bc1bf43aa9a988a03b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "Comments, the conjecture that the first threshold crossing also gives the minimum at the corresponding floor level.",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek posed the common-minimum conjecture. Robert Israel observed multiplicativity, the prime formula, divergence, and existence of each floor level. The fixed Trureturing result proves the common-minimum statement.",
+    "revision": "0696dbe66934f8528b340776b0bbfad1f51af1b9",
+    "sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c"
+  },
+  "source_digest": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c",
+  "sources": {
+    "README.md": {
+      "sha256": "bc479b4ec16d4c87788be3f3cd28e2dc5816ea03f58386c6825b591a656e3a5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let g (k : ℕ) : ℚ :=\n    Finset.sum k.divisors (fun d => 1 / (ArithmeticFunction.sigma 1 d : ℚ))\n  ∀ r : ℕ, 0 < r → ∃ m : ℕ,\n    IsLeast {k : ℕ | 0 < k ∧ Int.floor (g k) = (r : ℤ)} m ∧\n    IsLeast {k : ℕ | 0 < k ∧ (r : ℚ) ≤ g k} m\n",
+    "state": "preparing",
+    "target_digest": "8f7e5385c9e5298ead46088c969bc98812ebc3b4d07b8bc1bf43aa9a988a03b8"
+  },
+  "target_id": "proposition"
+}
